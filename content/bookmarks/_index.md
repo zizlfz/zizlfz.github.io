@@ -3,5 +3,6 @@ title: 'Bookmarks'
 description: 'Quick links.'
 ---
 
-- [Books](/books/)
-- [Songs](/songs/)
+- [📚 Books](/books/)
+- [🎵 Songs](/songs/)
+- [🛠️ Tech Stack](/tech-stack/)
