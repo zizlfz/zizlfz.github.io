@@ -58,9 +58,9 @@ url = "/posts/"
 weight = 15
 
 [[menu.main]]
-identifier = "note"
+identifier = "notes"
 name = "Notes"
-url = "/note/"
+url = "/notes/"
 weight = 20
 
 [[menu.main]]
@@ -79,4 +79,4 @@ priority = 0.5
 filename = "sitemap.xml"
 
 [permalinks]
-  tags = "/note-on-:slug/"
+  tags = "/notes-on-:slug/"
