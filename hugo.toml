@@ -21,6 +21,7 @@ ShowPostNavLinks = true
 ShowBreadCrumbs = true
 ShowCodeCopyButtons = true
 ShowToc = true
+mainSections = ["posts"]
 
 [params.homeInfoParams]
 Title = "Welcome to zizlfz"
@@ -57,10 +58,16 @@ url = "/posts/"
 weight = 15
 
 [[menu.main]]
+identifier = "note"
+name = "Notes"
+url = "/note/"
+weight = 20
+
+[[menu.main]]
 identifier = "projects"
 name = "Projects"
 url = "/projects/"
-weight = 20
+weight = 25
 
 [taxonomies]
 tag = "tags"
@@ -70,3 +77,6 @@ category = "categories"
 changefreq = "weekly"
 priority = 0.5
 filename = "sitemap.xml"
+
+[permalinks]
+  tags = "/note-on-:slug/"
