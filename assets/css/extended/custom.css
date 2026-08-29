@@ -1,4 +1,1 @@
-:root[data-theme="dark"] {
-    --theme: #1f1f1f;
-    --primary: #e2e3de;
-}
+/* intentionally empty – minimal theme uses inline layout CSS only */

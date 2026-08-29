@@ -26,9 +26,7 @@ ShowToc = true
 Title = "Welcome to zizlfz"
 Content = "The blog is under construction — check back soon."
 
-[[params.socialIcons]]
-name = "github"
-url = "https://github.com/"
+
 
 [params.assets]
 theme_color = "#1f1f1f"

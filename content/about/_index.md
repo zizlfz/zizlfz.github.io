@@ -3,8 +3,6 @@ title: 'About'
 description: 'About this placeholder site.'
 ---
 
-# About zizlfz
-
 This is placeholder about page content for the **zizlfz** Hugo site.
 
 The site uses the [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
