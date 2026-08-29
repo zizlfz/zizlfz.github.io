@@ -3,8 +3,8 @@ title: 'Books'
 description: 'My favorite books.'
 ---
 
-1. **The Pragmatic Programmer** — Andrew Hunt & David Thomas
-2. **Dune** — Frank Herbert
-3. **1984** — George Orwell
-4. **The Hobbit** — J.R.R. Tolkien
-5. **Sapiens** — Yuval Noah Harari
+- **Made to Stick** - Ken Watanabe
+- **Mastery** - Robert Greene
+- **Problem Solving 101** - Ken Watanabe
+- **The House of the Dead** - Fyodor Dostoevsky
+- **Grokking Simplicity** - Eric Normand
