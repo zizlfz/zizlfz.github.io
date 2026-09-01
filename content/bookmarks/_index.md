@@ -8,3 +8,4 @@ description: 'Quick links.'
 - [🛠️ Tech Stack](/tech-stack/)
 - [📝 Blogs](/blogs/)
 - [💻 Software Engineering](/software-engineering/)
+- [🧠 Brain Snacks](/brain-snacks/)
