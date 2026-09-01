@@ -25,6 +25,7 @@ description: 'My favorite songs.'
 - T.O.P - Studio54
 - LNGSHOT - Never Let Go
 - Hearts2Hearts - RUDE!
+- NCT 127 - Piñata
 
 『 2025 』
 
