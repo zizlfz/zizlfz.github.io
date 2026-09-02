@@ -13,3 +13,4 @@ description: 'the good stuff on the internet'
 8. Hard work vs. Long work - https://seths.blog/2011/05/hard-work-vs-long-work/
 9. Not All Practice Makes Perfect - https://nautil.us/not-all-practice-makes-perfect-235890
 10. How to Create Luck - https://swyx.io/create-luck
+11. Why you should take a social media sabbatical - https://thenextweb.com/news/take-social-media-sabbatical
