@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+
+interface Props { title?: string; description?: string; list?: boolean }
+const { title, description = "", list = true } = Astro.props;
+const site = "zizlfz";
+const menu = [
+  { name: "Home", url: "/" },
+  { name: "Bookmarks", url: "/bookmarks/" },
+  { name: "Blog", url: "/posts/" },
+  { name: "Notes", url: "/notes/" },
+  { name: "Projects", url: "/projects/" },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" dir="auto" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no" />
+    <meta name="robots" content="index, follow" />
+    <title>{title ? `${title} | ${site}` : site}</title>
+    <meta name="description" content={description || (title ? `${title} - ${site}` : "")} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn4WJPC90ZXh0Pjwvc3ZnPg==" />
+    <link rel="alternate" type="application/rss+xml" href="/index.xml" title="rss" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#1f1f1f" />
+    <meta property="og:site_name" content={site} />
+    <meta property="og:title" content={title ?? site} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class={list ? "list" : undefined} id="top">
+    <header class="header">
+      <div class="container header-container">
+        <nav class="header-nav">
+          <div class="logo"><a href="/" accesskey="h" title={`${site} (Alt + H)`}>{site}</a></div>
+          <ul id="menu" class="menu">
+            {menu.map((m) => <li><a href={m.url} title={m.name}><span>{m.name}</span></a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="main"><slot /></main>
+    <footer class="footer">
+      <div class="container footer-container">
+        <span>© {new Date().getFullYear()} <a href="/">{site}</a></span>
+      </div>
+    </footer>
+    <a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline></svg>
+    </a>
+    <script is:inline>
+      const menu = document.getElementById("menu");
+      if (menu) {
+        const pos = localStorage.getItem("menu-scroll-position");
+        if (pos) menu.scrollLeft = parseInt(pos, 10);
+        menu.onscroll = () => localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+      }
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          const id = this.getAttribute("href").slice(1);
+          const el = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          el?.scrollIntoView(reduce ? undefined : { behavior: "smooth" });
+          id === "top" ? history.replaceState(null, "", " ") : history.pushState(null, "", `#${id}`);
+        });
+      });
+      const toplink = document.getElementById("top-link");
+      window.onscroll = () => {
+        const h = window.innerHeight;
+        const past = document.body.scrollTop > h || document.documentElement.scrollTop > h;
+        toplink.classList.toggle("hidden", !past);
+      };
+    </script>
+  </body>
+</html>

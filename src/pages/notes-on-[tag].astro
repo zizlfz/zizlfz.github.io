@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import NoteList from "../components/NoteList.astro";
+import { getNotes, slugify } from "../lib/notes";
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  const tags = new Map<string, string>();
+  notes.forEach((n) => n.data.tags.forEach((t) => tags.set(slugify(t), t)));
+  return [...tags].map(([slug, name]) => ({
+    params: { tag: slug },
+    props: { name, notes: notes.filter((n) => n.data.tags.some((t) => slugify(t) === slug)) },
+  }));
+}
+const { name, notes } = Astro.props;
+---
+<Base title={`Notes on #${name}`}>
+  <h1>Notes on #{name}</h1>
+  <NoteList notes={notes} />
+</Base>

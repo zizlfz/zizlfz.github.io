@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { fmt } from "../lib/notes";
+interface Props { notes: CollectionEntry<"notes">[] }
+const { notes } = Astro.props;
+---
+<ul>
+  {notes.map((n) => (
+    <li>
+      <a href={`/notes/${n.id}/`}>{n.data.title}</a>
+      <time>{fmt(n.data.date)}</time>
+    </li>
+  ))}
+</ul>

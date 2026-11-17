@@ -1,0 +1,88 @@
+/* Minimal layout-only CSS – browser defaults for everything else */
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: monospace;
+}
+
+.header { width: 100%; }
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+  padding: 0.5em 1em;
+  max-width: 45em;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.logo { margin-right: auto; }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1em;
+}
+
+.menu li { margin: 0; padding: 0; }
+
+.container {
+  width: 100%;
+  max-width: 45em;
+  margin: 0 auto;
+  padding-left: 1em;
+  padding-right: 1em;
+  box-sizing: border-box;
+}
+
+.header-container,
+.footer-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 45em;
+  margin: 0 auto;
+  padding: 1em;
+  box-sizing: border-box;
+}
+
+.page-header { margin-bottom: 1.5em; }
+
+.footer {
+  width: 100%;
+  max-width: 45em;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: auto;
+  padding: 1em;
+  box-sizing: border-box;
+}
+
+.top-link {
+  position: fixed;
+  bottom: 1.5em;
+  right: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-link.hidden { display: none; }
+
+.top-link svg { width: 1.5em; height: 1.5em; }
+
+#menu { overflow-x: auto; }

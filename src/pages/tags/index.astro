@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getNotes, tagUrl } from "../../lib/notes";
+const notes = await getNotes();
+const counts = new Map<string, number>();
+notes.forEach((n) => n.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+---
+<Base title="Tags">
+  <h1>Tags</h1>
+  <ul>
+    {[...counts].sort().map(([t, c]) => <li><a href={tagUrl(t)}>{t}</a> ({c})</li>)}
+  </ul>
+</Base>
