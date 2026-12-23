@@ -5,8 +5,6 @@ tags: []
 draft: false
 ---
 
-# (til) japanese grammar part 01
-
 today i learned japanese grammar part 01. 
 
 ## 1. だ / です / だった / でした - copula

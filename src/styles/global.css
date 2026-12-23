@@ -1,5 +1,9 @@
 /* Minimal layout-only CSS – browser defaults for everything else */
 
+:root {
+  --page-width: 45em;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -17,7 +21,7 @@ body {
   align-items: center;
   gap: 1em;
   padding: 0.5em 1em;
-  max-width: 45em;
+  max-width: var(--page-width);
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -38,7 +42,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: 45em;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding-left: 1em;
   padding-right: 1em;
@@ -54,7 +58,7 @@ body {
 .main {
   flex: 1;
   width: 100%;
-  max-width: 45em;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 1em;
   box-sizing: border-box;
@@ -64,7 +68,7 @@ body {
 
 .footer {
   width: 100%;
-  max-width: 45em;
+  max-width: var(--page-width);
   margin-left: auto;
   margin-right: auto;
   margin-top: auto;
@@ -86,3 +90,48 @@ body {
 .top-link svg { width: 1.5em; height: 1.5em; }
 
 #menu { overflow-x: auto; }
+
+/* ---------- Article typography ---------- */
+
+article {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+article h1,
+article h2,
+article h3 {
+  line-height: 1.35;
+}
+
+article h1 { margin: 1.5em 0 0.5em; }
+
+article h2 {
+  margin: 2.5em 0 0.75em;
+  padding-top: 1.5em;
+  border-top: 1px solid rgb(128 128 128 / 35%);
+}
+
+article h3 { margin: 2em 0 0.5em; }
+
+article p { margin: 0 0 1em; }
+
+article ul,
+article ol {
+  margin: 0 0 1.5em;
+  padding-left: 2em;
+}
+
+article li { margin-bottom: 0.5em; }
+
+article li > p { margin: 0; }
+
+article li > ul,
+article li > ol {
+  margin: 0.35em 0 0;
+}
+
+article p:has(+ ul),
+article p:has(+ ol) {
+  margin-bottom: 0.4em;
+}
